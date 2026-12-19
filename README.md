@@ -46,11 +46,11 @@ DEBUG=1 python manage.py test
 
 ### Render (recommended for a small company)
 
-`render.yaml` creates a web service and a Postgres database together.
+`render.yaml` creates a web service and a Postgres database together. It uses Render's free plans, which are fine for a demo: the site sleeps after 15 idle minutes (the first visit then takes about a minute) and the free database expires after 30 days. Change both `plan` values for production.
 
 1. In Render, go to **New > Blueprint** and pick this repository.
 2. Fill in the variables it asks for (see the table below).
-3. After the first deploy, open the service's **Shell** and run `python manage.py createsuperuser`.
+3. For the admin login, set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` and `DJANGO_SUPERUSER_PASSWORD`; the build creates that user. (The free plan has no shell.)
 4. Add your domain under **Settings > Custom Domains**, then add it to `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `SITE_URL`.
 
 ### Anywhere else
