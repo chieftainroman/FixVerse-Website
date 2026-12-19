@@ -1,35 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a FixVerse repair</title>
-<meta name="claude:search" content="Appointment booking page for FixVerse appliance repair. Visitors choose an appliance, describe the problem, pick a date and arrival window on a calendar and enter their address, with a live summary beside the form.">
-<meta name="description" content="Book an in-home appliance repair with FixVerse in about two minutes. Pick your appliance, a day and an arrival window.">
-<meta name="theme-color" content="#050a18">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="FixVerse home">
-      <img src="assets/logo.webp" alt="" width="46" height="46">
-      <span class="wordmark"><b>Fix</b><i>Verse</i></span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html">Services</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="booking.html" aria-current="page">Book a repair</a></li>
-    </ul>
-    <a class="nav-phone" href="tel:+15551234567"><i data-ico="phone"></i><span>(555) 123-4567</span></a>
-    <a class="btn btn-primary" href="booking.html"><i data-ico="calendar"></i> Book now</a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
-  </nav>
-</header>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Book a FixVerse repair{% endblock %}
+{% block description %}Book an in-home appliance repair with FixVerse in about two minutes. Pick your appliance, a day and an arrival window.{% endblock %}
+{% block content %}
 <main>
   <section class="page-hero hero-light" style="padding-block:clamp(2.5rem,5vw,4rem)">
     <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
@@ -43,7 +16,8 @@
 
   <section style="padding-top:2.5rem">
     <div class="wrap book-layout">
-      <form class="card" id="book" novalidate>
+      <form class="card" id="book" novalidate data-endpoint="{% url 'bookings:create' %}" data-availability="{% url 'bookings:availability' %}">
+        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <ol class="stepper" aria-label="Booking steps">
           <li><button type="button" data-to="0">1 <span>Appliance</span></button></li>
           <li><button type="button" data-to="1">2 <span>Problem</span></button></li>
@@ -97,7 +71,7 @@
             <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required><span class="msg"></span></div>
             <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required><span class="msg"></span></div>
           </div>
-          <div class="field"><label for="email">Email <span class="muted" style="font-weight:400">(optional)</span></label><input type="email" id="email" name="email" autocomplete="email"><span class="msg"></span></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><span class="msg"></span></div>
           <div class="field"><label for="street">Street address</label><input type="text" id="street" name="street" autocomplete="street-address" required><span class="msg"></span></div>
           <div class="field-row">
             <div class="field"><label for="city">City</label><input type="text" id="city" name="city" autocomplete="address-level2" required><span class="msg"></span></div>
@@ -143,52 +117,5 @@
     </div>
   </section>
 </main>
-<footer class="site-footer space">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html" aria-label="FixVerse home">
-          <img src="assets/logo.webp" alt="" width="46" height="46">
-          <span class="wordmark"><b>Fix</b><i>Verse</i></span>
-        </a>
-        <p class="muted" style="margin-top:1rem;max-width:36ch">Universe of Appliance Repair. Locally owned, with certified technicians, fair prices and a warranty on every repair.</p>
-      </div>
-      <div>
-        <h4>Repairs</h4>
-        <ul>
-          <li><a href="booking.html#fridge">Refrigerators</a></li>
-          <li><a href="booking.html#washer">Washers</a></li>
-          <li><a href="booking.html#dryer">Dryers</a></li>
-          <li><a href="booking.html#range">Ovens &amp; ranges</a></li>
-          <li><a href="booking.html#dishwasher">Dishwashers</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About us</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="booking.html">Book a repair</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
-          <li><a href="mailto:hello@fixverse.example">hello@fixverse.example</a></li>
-          <li>Mon–Fri 8 am–6 pm</li>
-          <li>Sat 9 am–1 pm</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> FixVerse Appliance Repair</span>
-      <span>Phone, email and hours shown are placeholders</span>
-    </div>
-  </div>
-</footer>
-<script src="js/appliances.js"></script>
-<script src="js/main.js"></script>
-<script src="js/booking.js"></script>
-</body>
-</html>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/booking.js' %}"></script>{% endblock %}

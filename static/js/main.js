@@ -3,6 +3,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BOOK_URL = document.body.dataset.bookingUrl || 'booking.html';
 
   /* ---- Small line icons ---- */
   const ICONS = {
@@ -95,7 +96,7 @@
           <h3>${s.title}</h3>
           <p>${s.blurb}</p>
           <ul>${s.signs.map(x => `<li>${x}</li>`).join('')}</ul>
-          <a class="btn btn-primary" href="booking.html#${s.id}">${icon('calendar')} Book ${s.name.toLowerCase()} repair</a>
+          <a class="btn btn-primary" href="${BOOK_URL}#${s.id}">${icon('calendar')} Book ${s.name.toLowerCase()} repair</a>
         </div>`;
       panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
     };
@@ -154,7 +155,7 @@
         <h3>${icon(c.level === 'warn' ? 'alert' : 'search')} ${c.q}</h3>
         <p>${c.a}</p>
         <p class="muted">${c.next}</p>
-        <a class="btn btn-blue" href="booking.html${c.app ? '#' + c.app : ''}">${icon('calendar')} Book a technician</a>`;
+        <a class="btn btn-blue" href="${BOOK_URL}${c.app ? '#' + c.app : ''}">${icon('calendar')} Book a technician</a>`;
       answer.classList.remove('swap'); void answer.offsetWidth; answer.classList.add('swap');
     });
   }

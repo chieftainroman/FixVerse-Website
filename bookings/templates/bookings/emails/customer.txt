@@ -1,0 +1,16 @@
+{% autoescape off %}Thanks, {{ b.name }}. We got your request.
+
+A FixVerse team member will confirm your visit by {{ b.get_contact_preference_display|lower }} shortly.
+
+Reference: {{ b.reference }}
+Appliance: {{ b.get_appliance_display }}{% if b.brand %} · {{ b.brand }}{% endif %}{% if b.age %} · {{ b.age }}{% endif %}
+Problem: {{ b.problem_summary }}
+Arrival window: {{ b.when_label }}
+Address: {{ b.address }}{% if b.notes %}
+Access notes: {{ b.notes }}{% endif %}
+
+You'll get a clear quote before any work starts, and every repair comes with our parts and labor warranty.
+Need to change something? Reply to this email or call {{ phone }}.
+
+FixVerse Appliance Repair
+{% endautoescape %}

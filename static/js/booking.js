@@ -1,8 +1,12 @@
 /* FixVerse booking flow. Requires appliances.js and main.js first.
-   To receive requests, set FORM_ENDPOINT to a form service URL (for example a
-   Formspree, Getform or your own API endpoint that accepts JSON POSTs). */
+   The Django template sets data-endpoint and data-availability on the form.
+   Opened as a plain HTML file (no backend), it runs in preview mode and sends nothing. */
 {
-  const FORM_ENDPOINT = '';
+  const { $, $$, icon } = window.FV;
+  const form = $('#book');
+  const FORM_ENDPOINT = form.dataset.endpoint || '';
+  const AVAILABILITY_URL = form.dataset.availability || '';
+  // Fallback schedule for preview mode; the server's schedule wins when available.
   const HOURS = { // day of week -> arrival windows [startHour, endHour]
     1: [[8, 10], [10, 12], [12, 14], [14, 16], [16, 18]],
     2: [[8, 10], [10, 12], [12, 14], [14, 16], [16, 18]],
@@ -12,13 +16,13 @@
     6: [[9, 11], [11, 13]]
   };
   const BOOK_AHEAD_DAYS = 45;
+  const PHONE = '(555) 123-4567';
 
-  const { $, $$, icon } = window.FV;
-  const form = $('#book');
   const OPTIONS = [...SERVICES, { id: 'other', name: 'Something else', signs: [] }];
 
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const lastDay = new Date(today); lastDay.setDate(lastDay.getDate() + BOOK_AHEAD_DAYS);
+  let serverWindows = null; // { 'YYYY-MM-DD': [[start, end], ...] } from the backend
   const state = { step: 0, maxStep: 0, app: '', issues: [], date: '', slot: '', month: today.getMonth(), year: today.getFullYear() };
 
   const fmtHour = h => `${((h + 11) % 12) + 1} ${h < 12 ? 'am' : 'pm'}`;
@@ -54,6 +58,7 @@
 
   /* ---- Step 3: calendar + slots ---- */
   const slotsFor = d => {
+    if (serverWindows) return serverWindows[ymd(d)] || [];
     const list = HOURS[d.getDay()] || [];
     if (ymd(d) !== ymd(new Date())) return list;
     const now = new Date().getHours() + 1; // need an hour's notice
@@ -108,7 +113,7 @@
   const RULES = {
     name: v => v.trim().length >= 2 || 'Please enter your name.',
     phone: v => v.replace(/\D/g, '').length >= 10 || 'Please enter a phone number we can reach you on.',
-    email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'That email looks incomplete.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Please enter your email so we can send your confirmation.',
     street: v => v.trim().length >= 4 || 'Please enter the street address.',
     city: v => v.trim().length >= 2 || 'Please enter the city.',
     zip: v => /^\d{5}(-\d{4})?$/.test(v.trim()) || 'Please enter a 5-digit ZIP code.'
@@ -175,45 +180,88 @@
   form.addEventListener('input', summary);
 
   /* ---- Submit ---- */
+  const csrfToken = () => (document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/) || [])[1] || '';
+  const FIELD_STEP = { appliance: 0, brand: 1, age: 1, issues: 1, description: 1, date: 2, start_hour: 2, end_hour: 2 };
+  const FIELD_ID = { description: 'issue', zip_code: 'zip', contact_preference: 'contact' };
+
+  async function loadAvailability() {
+    if (!AVAILABILITY_URL) return;
+    try {
+      const r = await fetch(AVAILABILITY_URL, { headers: { Accept: 'application/json' } });
+      if (!r.ok) return;
+      serverWindows = (await r.json()).windows || {};
+      if (state.date && !slotsFor(parseYmd(state.date)).some(([a, b]) => `${a}-${b}` === state.slot)) state.slot = '';
+      if (state.step === 2) drawCal();
+      summary();
+    } catch { /* keep the fallback schedule */ }
+  }
+
+  function showServerErrors(fields = {}) {
+    let first = null;
+    for (const [name, msgs] of Object.entries(fields)) {
+      const step = FIELD_STEP[name] ?? 3;
+      if (first === null || step < first) first = step;
+      const el = $(`#${FIELD_ID[name] || name}`);
+      if (el && el.closest('.field')) setErr(el.id, msgs[0]);
+      else if (step === 2) $('#when-msg').textContent = msgs[0];
+      else if (step === 0) $('#app-msg').textContent = msgs[0];
+    }
+    return first;
+  }
+
   async function submit() {
     const o = OPTIONS.find(x => x.id === state.app);
+    const [start_hour, end_hour] = state.slot.split('-').map(Number);
     const data = {
-      appliance: o.title || o.name, brand: $('#brand').value, age: $('#age').value,
+      appliance: state.app, brand: $('#brand').value, age: $('#age').value,
       issues: state.issues, description: $('#issue').value.trim(),
-      date: state.date, window: whenText(),
+      date: state.date, start_hour, end_hour,
       name: $('#name').value.trim(), phone: $('#phone').value.trim(), email: $('#email').value.trim(),
-      address: `${$('#street').value.trim()}, ${$('#city').value.trim()} ${$('#zip').value.trim()}`,
-      confirmBy: $('#contact').value, notes: $('#notes').value.trim()
+      street: $('#street').value.trim(), city: $('#city').value.trim(), zip_code: $('#zip').value.trim(),
+      contact_preference: $('#contact').value, notes: $('#notes').value.trim(),
+      website: $('#website') ? $('#website').value : ''
     };
     const btn = $('#next'); btn.disabled = true; btn.textContent = 'Sending…';
-    let sent = false;
+    alertBox('');
+    let reference = '';
     if (FORM_ENDPOINT) {
+      let r, body = {};
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        sent = r.ok;
-      } catch { sent = false; }
-      if (!sent) {
-        btn.disabled = false; btn.innerHTML = `${icon('check')} Request appointment`;
-        $('#issue-msg').textContent = '';
-        alertBox(`We couldn't send your request. Please try again or call (555) 123-4567.`);
+        r = await fetch(FORM_ENDPOINT, {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRFToken': csrfToken() },
+          body: JSON.stringify(data)
+        });
+        body = await r.json().catch(() => ({}));
+      } catch { r = null; }
+      btn.disabled = false; btn.innerHTML = `${icon('check')} Request appointment`;
+      if (!r || !r.ok) {
+        if (r && r.status === 409) { state.slot = ''; await loadAvailability(); }
+        const step = r ? showServerErrors(body.fields) : null;
+        if (step !== null && step !== undefined && step !== 3) go(step);
+        alertBox(body.error || `We couldn't send your request. Please try again or call ${PHONE}.`);
         return;
       }
+      reference = body.reference || '';
     }
     btn.disabled = false;
-    const first = esc(data.name.split(' ')[0]);
-    $('#done-title').textContent = sent ? `Thanks, ${data.name.split(' ')[0]}! Request received` : 'Your request is ready';
-    $('#done-text').innerHTML = `${esc(data.appliance)} on <strong>${esc(data.window)}</strong>. We'll confirm by ${esc(data.confirmBy.toLowerCase())} shortly${first ? ', ' + first : ''}.`;
-    $('#done-note').textContent = sent ? '' : 'Preview mode: this request was not sent anywhere. Connect a form service in js/booking.js to receive bookings.';
+    const firstName = data.name.split(' ')[0];
+    $('#done-title').textContent = reference ? `Thanks, ${firstName}! Request received` : 'Your request is ready';
+    $('#done-text').innerHTML = `${esc(o.title || o.name)} on <strong>${esc(whenText())}</strong>. We'll confirm by ${esc(data.contact_preference.toLowerCase())} shortly.`
+      + (reference ? ` A confirmation email is on its way to ${esc(data.email)}. Your reference is <strong>${esc(reference)}</strong>.` : '');
+    $('#done-note').textContent = reference ? '' : 'Preview mode: this request was not sent anywhere. Run the Django backend to receive bookings.';
     go(4);
   }
   function alertBox(msg) {
     let el = $('#send-err');
     if (!el) { el = document.createElement('p'); el.id = 'send-err'; el.className = 'msg'; el.setAttribute('role', 'alert'); $('#pane-nav').before(el); }
     el.textContent = msg;
+    el.hidden = !msg;
   }
   $('#restart').addEventListener('click', () => {
     form.reset();
     Object.assign(state, { step: 0, maxStep: 0, app: '', issues: [], date: '', slot: '' });
+    loadAvailability();
     $$('.field.err').forEach(f => f.classList.remove('err'));
     $('#issue-chips').innerHTML = '';
     summary(); go(0);
@@ -235,4 +283,5 @@
     go(step);
   }
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+  loadAvailability();
 }

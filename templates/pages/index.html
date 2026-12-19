@@ -1,35 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FixVerse appliance repair</title>
-<meta name="claude:search" content="FixVerse is an in-home appliance repair company website. Visitors explore the appliances it fixes through animated illustrations, try a symptom checker and book a technician. Dark space-themed hero with blue and orange accents.">
-<meta name="description" content="In-home repair for refrigerators, washers, dryers, ovens, cooktops, dishwashers and microwaves. Upfront quotes, warranty on repairs. Book online.">
-<meta name="theme-color" content="#050a18">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="FixVerse home">
-      <img src="assets/logo.webp" alt="" width="46" height="46">
-      <span class="wordmark"><b>Fix</b><i>Verse</i></span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html" aria-current="page">Services</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="booking.html">Book a repair</a></li>
-    </ul>
-    <a class="nav-phone" href="tel:+15551234567"><i data-ico="phone"></i><span>(555) 123-4567</span></a>
-    <a class="btn btn-primary" href="booking.html"><i data-ico="calendar"></i> Book now</a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
-  </nav>
-</header>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}FixVerse appliance repair{% endblock %}
+{% block description %}Locally owned in-home repair for refrigerators, washers, dryers, ovens, cooktops, dishwashers and microwaves. Certified technicians, fair prices, warranty on every repair.{% endblock %}
+{% block content %}
 <main>
   <section class="hero hero-light">
     <div class="wrap hero-grid">
@@ -37,7 +10,7 @@
         <h1>Broken appliance? <span>We'll bring it back to life.</span></h1>
         <p class="lead">Locally owned and run, FixVerse sends certified technicians to repair refrigerators, washers, dryers, ovens, cooktops, dishwashers and microwaves right in your home. Fair prices, a clear quote before any work starts, and a warranty on every repair.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="booking.html"><i data-ico="calendar"></i> Book an appointment</a>
+          <a class="btn btn-primary" href="{% url 'booking' %}"><i data-ico="calendar"></i> Book an appointment</a>
           <a class="btn btn-line" href="tel:+15551234567"><i data-ico="phone"></i> (555) 123-4567</a>
         </div>
         <ul class="pills">
@@ -49,7 +22,7 @@
       </div>
       <div class="orbit-stage">
         <div class="ring"></div><div class="ring r2"></div>
-        <img class="logo" src="assets/logo.webp" alt="FixVerse, Universe of Appliance Repair logo" width="640" height="640">
+        <img class="logo" src="{% static 'assets/logo.webp' %}" alt="FixVerse, Universe of Appliance Repair logo" width="640" height="640">
         <div class="planet-track"></div>
       </div>
     </div>
@@ -163,57 +136,10 @@
       <h2>Something stopped working? Let's get it running again.</h2>
       <p class="lead" style="margin-inline:auto">Book online in about two minutes, or give us a call.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="booking.html"><i data-ico="calendar"></i> Book an appointment</a>
+        <a class="btn btn-primary" href="{% url 'booking' %}"><i data-ico="calendar"></i> Book an appointment</a>
         <a class="btn btn-ghost" href="tel:+15551234567"><i data-ico="phone"></i> (555) 123-4567</a>
       </div>
     </div>
   </section>
 </main>
-<footer class="site-footer space">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html" aria-label="FixVerse home">
-          <img src="assets/logo.webp" alt="" width="46" height="46">
-          <span class="wordmark"><b>Fix</b><i>Verse</i></span>
-        </a>
-        <p class="muted" style="margin-top:1rem;max-width:36ch">Universe of Appliance Repair. Locally owned, with certified technicians, fair prices and a warranty on every repair.</p>
-      </div>
-      <div>
-        <h4>Repairs</h4>
-        <ul>
-          <li><a href="booking.html#fridge">Refrigerators</a></li>
-          <li><a href="booking.html#washer">Washers</a></li>
-          <li><a href="booking.html#dryer">Dryers</a></li>
-          <li><a href="booking.html#range">Ovens &amp; ranges</a></li>
-          <li><a href="booking.html#dishwasher">Dishwashers</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About us</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="booking.html">Book a repair</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
-          <li><a href="mailto:hello@fixverse.example">hello@fixverse.example</a></li>
-          <li>Mon–Fri 8 am–6 pm</li>
-          <li>Sat 9 am–1 pm</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> FixVerse Appliance Repair</span>
-      <span>Phone, email and hours shown are placeholders</span>
-    </div>
-  </div>
-</footer>
-<script src="js/appliances.js"></script>
-<script src="js/main.js"></script>
-</body>
-</html>
+{% endblock %}

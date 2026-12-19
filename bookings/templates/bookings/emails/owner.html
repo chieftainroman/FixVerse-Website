@@ -1,0 +1,13 @@
+{% extends "bookings/emails/_layout.html" %}
+{% block title %}New booking {{ b.reference }}{% endblock %}
+{% block body %}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;">New booking: {{ b.get_appliance_display }}</h1>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.55;color:#4a5677;">Confirm with the customer by <strong style="color:#0b1430;">{{ b.get_contact_preference_display|lower }}</strong>.</p>
+{% include "bookings/emails/_details.html" %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border:1px solid #dbe4f5;border-radius:12px;font-size:15px;">
+  <tr><td style="padding:12px 16px;color:#4a5677;width:38%;border-bottom:1px solid #dbe4f5;">Customer</td><td style="padding:12px 16px;font-weight:600;border-bottom:1px solid #dbe4f5;">{{ b.name }}</td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;border-bottom:1px solid #dbe4f5;">Phone</td><td style="padding:12px 16px;border-bottom:1px solid #dbe4f5;"><a href="tel:{{ b.phone }}" style="color:#1f7bff;">{{ b.phone }}</a></td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;">Email</td><td style="padding:12px 16px;"><a href="mailto:{{ b.email }}" style="color:#1f7bff;">{{ b.email }}</a></td></tr>
+</table>
+<p style="margin:24px 0 0;"><a href="{{ admin_url }}" style="display:inline-block;background:#ff7a1a;color:#1a0a00;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:999px;">Open in admin</a></p>
+{% endblock %}

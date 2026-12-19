@@ -1,0 +1,7 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dbe4f5;border-radius:12px;font-size:15px;">
+  <tr><td style="padding:12px 16px;color:#4a5677;width:38%;border-bottom:1px solid #dbe4f5;">Reference</td><td style="padding:12px 16px;font-weight:600;border-bottom:1px solid #dbe4f5;">{{ b.reference }}</td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;border-bottom:1px solid #dbe4f5;">Appliance</td><td style="padding:12px 16px;font-weight:600;border-bottom:1px solid #dbe4f5;">{{ b.get_appliance_display }}{% if b.brand %} · {{ b.brand }}{% endif %}{% if b.age %} · {{ b.age }}{% endif %}</td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;border-bottom:1px solid #dbe4f5;">Problem</td><td style="padding:12px 16px;border-bottom:1px solid #dbe4f5;">{{ b.problem_summary|linebreaksbr }}</td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;border-bottom:1px solid #dbe4f5;">Arrival window</td><td style="padding:12px 16px;font-weight:600;color:#1f7bff;border-bottom:1px solid #dbe4f5;">{{ b.when_label }}</td></tr>
+  <tr><td style="padding:12px 16px;color:#4a5677;">Address</td><td style="padding:12px 16px;">{{ b.address }}{% if b.notes %}<br><span style="color:#4a5677;">{{ b.notes }}</span>{% endif %}</td></tr>
+</table>

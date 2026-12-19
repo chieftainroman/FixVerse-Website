@@ -455,3 +455,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .trust-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: .15rem 1rem; padding: 1.1rem; }
   .trust-item .ico { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

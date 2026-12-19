@@ -1,0 +1,81 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FixVerse appliance repair{% endblock %}</title>
+<meta name="description" content="{% block description %}In-home appliance repair by certified local technicians.{% endblock %}">
+<meta name="theme-color" content="#050a18">
+<link rel="icon" href="{% static 'assets/favicon.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-booking-url="{% url 'booking' %}">
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="{% url 'home' %}" aria-label="FixVerse home">
+      <img src="{% static 'assets/logo.webp' %}" alt="" width="46" height="46">
+      <span class="wordmark"><b>Fix</b><i>Verse</i></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{% url 'home' %}"{% if page == "home" %} aria-current="page"{% endif %}>Services</a></li>
+      <li><a href="{% url 'about' %}"{% if page == "about" %} aria-current="page"{% endif %}>About</a></li>
+      <li><a href="{% url 'booking' %}"{% if page == "booking" %} aria-current="page"{% endif %}>Book a repair</a></li>
+    </ul>
+    <a class="nav-phone" href="tel:+15551234567"><i data-ico="phone"></i><span>(555) 123-4567</span></a>
+    <a class="btn btn-primary" href="{% url 'booking' %}"><i data-ico="calendar"></i> Book now</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
+  </nav>
+</header>
+{% block content %}{% endblock %}
+<footer class="site-footer space">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{% url 'home' %}" aria-label="FixVerse home">
+          <img src="{% static 'assets/logo.webp' %}" alt="" width="46" height="46">
+          <span class="wordmark"><b>Fix</b><i>Verse</i></span>
+        </a>
+        <p class="muted" style="margin-top:1rem;max-width:36ch">Universe of Appliance Repair. Locally owned, with certified technicians, fair prices and a warranty on every repair.</p>
+      </div>
+      <div>
+        <h4>Repairs</h4>
+        <ul>
+          <li><a href="{% url 'booking' %}#fridge">Refrigerators</a></li>
+          <li><a href="{% url 'booking' %}#washer">Washers</a></li>
+          <li><a href="{% url 'booking' %}#dryer">Dryers</a></li>
+          <li><a href="{% url 'booking' %}#range">Ovens &amp; ranges</a></li>
+          <li><a href="{% url 'booking' %}#dishwasher">Dishwashers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="{% url 'about' %}">About us</a></li>
+          <li><a href="{% url 'home' %}#faq">FAQ</a></li>
+          <li><a href="{% url 'booking' %}">Book a repair</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li><a href="mailto:hello@fixverse.example">hello@fixverse.example</a></li>
+          <li>Mon–Fri 8 am–6 pm</li>
+          <li>Sat 9 am–1 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>{% now "Y" %}</span> FixVerse Appliance Repair</span>
+      <span>Phone, email and hours shown are placeholders</span>
+    </div>
+  </div>
+</footer>
+<script src="{% static 'js/appliances.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

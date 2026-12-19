@@ -1,0 +1,16 @@
+{% autoescape off %}New booking: {{ b.get_appliance_display }} ({{ b.reference }})
+
+Confirm by: {{ b.get_contact_preference_display }}
+Arrival window: {{ b.when_label }}
+
+Customer: {{ b.name }}
+Phone: {{ b.phone }}
+Email: {{ b.email }}
+Address: {{ b.address }}{% if b.notes %}
+Access notes: {{ b.notes }}{% endif %}
+
+Appliance: {{ b.get_appliance_display }}{% if b.brand %} · {{ b.brand }}{% endif %}{% if b.age %} · {{ b.age }}{% endif %}
+Problem: {{ b.problem_summary }}
+
+Open in admin: {{ admin_url }}
+{% endautoescape %}

@@ -1,0 +1,8 @@
+{% extends "bookings/emails/_layout.html" %}
+{% block title %}Your repair request{% endblock %}
+{% block body %}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;">Thanks, {{ b.name }}. We got your request.</h1>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.55;color:#4a5677;">A FixVerse team member will confirm your visit by {{ b.get_contact_preference_display|lower }} shortly. Here's what you booked:</p>
+{% include "bookings/emails/_details.html" %}
+<p style="margin:20px 0 0;font-size:15px;line-height:1.55;color:#4a5677;">You'll get a clear quote before any work starts, and every repair comes with our parts and labor warranty. Need to change something? Reply to this email or call us at <a href="tel:{{ phone }}" style="color:#1f7bff;">{{ phone }}</a>.</p>
+{% endblock %}
