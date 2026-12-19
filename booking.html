@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a FixVerse repair</title>
+<meta name="claude:search" content="Appointment booking page for FixVerse appliance repair. Visitors choose an appliance, describe the problem, pick a date and arrival window on a calendar and enter their address, with a live summary beside the form.">
+<meta name="description" content="Book an in-home appliance repair with FixVerse in about two minutes. Pick your appliance, a day and an arrival window.">
+<meta name="theme-color" content="#050a18">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="FixVerse home">
+      <img src="assets/logo.webp" alt="" width="46" height="46">
+      <span class="wordmark"><b>Fix</b><i>Verse</i></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="booking.html" aria-current="page">Book a repair</a></li>
+    </ul>
+    <a class="nav-phone" href="tel:+15551234567"><i data-ico="phone"></i><span>(555) 123-4567</span></a>
+    <a class="btn btn-primary" href="booking.html"><i data-ico="calendar"></i> Book now</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
+  </nav>
+</header>
+<main>
+  <section class="page-hero space" style="padding-block:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <span class="kicker">Book a repair</span>
+        <h1>Schedule your technician</h1>
+        <p class="lead">Four quick steps, about two minutes. No account needed. We'll call or text to confirm your visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:2.5rem">
+    <div class="wrap book-layout">
+      <form class="card" id="book" novalidate>
+        <ol class="stepper" aria-label="Booking steps">
+          <li><button type="button" data-to="0">1 <span>Appliance</span></button></li>
+          <li><button type="button" data-to="1">2 <span>Problem</span></button></li>
+          <li><button type="button" data-to="2">3 <span>Date &amp; time</span></button></li>
+          <li><button type="button" data-to="3">4 <span>Your details</span></button></li>
+        </ol>
+
+        <fieldset class="pane" data-step="0" style="border:0;padding:0;margin:0">
+          <legend><h2>What needs fixing?</h2></legend>
+          <div class="app-grid" id="app-grid"></div>
+          <p class="field msg" id="app-msg" role="alert"></p>
+        </fieldset>
+
+        <div class="pane" data-step="1">
+          <h2>Tell us about the problem</h2>
+          <div class="field-row">
+            <div class="field"><label for="brand">Brand</label>
+              <select id="brand" name="brand">
+                <option value="">Select a brand</option>
+                <option>Samsung</option><option>LG</option><option>Whirlpool</option><option>GE</option><option>Bosch</option><option>Frigidaire</option><option>KitchenAid</option><option>Maytag</option><option>Electrolux</option><option>Kenmore</option><option>Miele</option><option>Sub-Zero</option><option>Thermador</option><option>Viking</option><option>Other / not sure</option>
+              </select></div>
+            <div class="field"><label for="age">Appliance age</label>
+              <select id="age" name="age">
+                <option value="">Select age</option><option>Under 2 years</option><option>2–5 years</option><option>5–10 years</option><option>Over 10 years</option><option>Not sure</option>
+              </select></div>
+          </div>
+          <div class="field"><label>Common issues <span class="muted" style="font-weight:400">(tap any that apply)</span></label>
+            <div class="chips" id="issue-chips" style="margin:0"></div>
+          </div>
+          <div class="field"><label for="issue">Describe what's happening</label>
+            <textarea id="issue" name="issue" placeholder="For example: the fridge is warm and the fan sounds louder than usual. Started two days ago."></textarea>
+            <span class="msg" id="issue-msg"></span></div>
+        </div>
+
+        <div class="pane" data-step="2">
+          <h2>Pick a day and time</h2>
+          <div class="cal-head">
+            <button type="button" class="icon-btn" id="cal-prev" aria-label="Previous month"><i data-ico="left"></i></button>
+            <strong id="cal-title" aria-live="polite"></strong>
+            <button type="button" class="icon-btn" id="cal-next" aria-label="Next month"><i data-ico="right"></i></button>
+          </div>
+          <div class="cal" id="cal" role="grid"></div>
+          <p class="note" style="margin-top:.8rem">Closed Sundays. Saturday visits are in the morning.</p>
+          <div class="slots" id="slots" role="group" aria-label="Arrival windows"></div>
+          <p class="field msg" id="when-msg" role="alert"></p>
+        </div>
+
+        <div class="pane" data-step="3">
+          <h2>Where should we come?</h2>
+          <div class="field-row">
+            <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required><span class="msg"></span></div>
+            <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required><span class="msg"></span></div>
+          </div>
+          <div class="field"><label for="email">Email <span class="muted" style="font-weight:400">(optional)</span></label><input type="email" id="email" name="email" autocomplete="email"><span class="msg"></span></div>
+          <div class="field"><label for="street">Street address</label><input type="text" id="street" name="street" autocomplete="street-address" required><span class="msg"></span></div>
+          <div class="field-row">
+            <div class="field"><label for="city">City</label><input type="text" id="city" name="city" autocomplete="address-level2" required><span class="msg"></span></div>
+            <div class="field"><label for="zip">ZIP code</label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" required><span class="msg"></span></div>
+          </div>
+          <div class="field"><label for="contact">Best way to confirm</label>
+            <select id="contact" name="contact"><option>Text message</option><option>Phone call</option><option>Email</option></select></div>
+          <div class="field"><label for="notes">Access notes <span class="muted" style="font-weight:400">(optional)</span></label><input type="text" id="notes" name="notes" placeholder="Gate code, parking, pets, who will be home"></div>
+        </div>
+
+        <div class="pane" data-step="4">
+          <div class="success">
+            <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h2 id="done-title">Request received</h2>
+            <p class="lead" style="margin-inline:auto" id="done-text"></p>
+            <p class="note" id="done-note"></p>
+            <button type="button" class="btn btn-line" id="restart" style="margin-top:1rem">Book another repair</button>
+          </div>
+        </div>
+
+        <div class="pane-nav" id="pane-nav">
+          <button type="button" class="btn btn-line" id="back"><i data-ico="back"></i> Back</button>
+          <button type="button" class="btn btn-primary" id="next">Continue <i data-ico="arrow"></i></button>
+        </div>
+      </form>
+
+      <aside class="card summary" aria-label="Booking summary">
+        <div class="art" id="sum-art"></div>
+        <h3>Your visit</h3>
+        <dl>
+          <div><dt>Appliance</dt><dd id="s-app" class="empty">Not chosen yet</dd></div>
+          <div><dt>Problem</dt><dd id="s-issue" class="empty">Not described yet</dd></div>
+          <div><dt>Arrival window</dt><dd id="s-when" class="empty">Not picked yet</dd></div>
+          <div><dt>Address</dt><dd id="s-where" class="empty">Not entered yet</dd></div>
+        </dl>
+        <ul class="info-list">
+          <li><i data-ico="tag"></i> Quote approved by you before work starts</li>
+          <li><i data-ico="shield"></i> Warranty on parts and labor</li>
+          <li><i data-ico="phone"></i> Prefer to talk? <a href="tel:+15551234567">(555) 123-4567</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer space">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="FixVerse home">
+          <img src="assets/logo.webp" alt="" width="46" height="46">
+          <span class="wordmark"><b>Fix</b><i>Verse</i></span>
+        </a>
+        <p class="muted" style="margin-top:1rem;max-width:36ch">Universe of Appliance Repair. Friendly, upfront in-home repair for the appliances your day runs on.</p>
+      </div>
+      <div>
+        <h4>Repairs</h4>
+        <ul>
+          <li><a href="booking.html#fridge">Refrigerators</a></li>
+          <li><a href="booking.html#washer">Washers</a></li>
+          <li><a href="booking.html#dryer">Dryers</a></li>
+          <li><a href="booking.html#range">Ovens &amp; ranges</a></li>
+          <li><a href="booking.html#dishwasher">Dishwashers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="booking.html">Book a repair</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li><a href="mailto:hello@fixverse.example">hello@fixverse.example</a></li>
+          <li>Mon–Fri 8 am–6 pm</li>
+          <li>Sat 9 am–1 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> FixVerse Appliance Repair</span>
+      <span>Phone, email and hours shown are placeholders</span>
+    </div>
+  </div>
+</footer>
+<script src="js/appliances.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
