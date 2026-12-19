@@ -3,7 +3,7 @@ services:
   - type: web
     name: fixverse
     runtime: python
-    plan: starter
+    plan: free  # switch to starter for production (no sleeping)
     buildCommand: ./build.sh
     startCommand: gunicorn fixverse.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --access-logfile -
     envVars:
@@ -36,6 +36,6 @@ services:
 
 databases:
   - name: fixverse-db
-    plan: basic-256mb
+    plan: free  # free Postgres expires after 30 days; switch to basic-256mb for production
     databaseName: fixverse
     user: fixverse
